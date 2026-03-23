@@ -6,6 +6,7 @@ from .config import settings
 from .database import init_db
 from . import models  # noqa: F401 — ensures all models are registered on Base
 from .scheduler import start_scheduler
+from .routers.recommendations import router as recommendations_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -22,6 +23,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(recommendations_router, prefix="/api")
 
 @app.get("/health")
 async def health():
