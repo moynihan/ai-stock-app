@@ -5,11 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .database import init_db
 from . import models  # noqa: F401 — ensures all models are registered on Base
+from .scheduler import start_scheduler
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
-    # Scheduler will be started here in Task 9
+    start_scheduler()
     yield
 
 app = FastAPI(title="AI Stock App", lifespan=lifespan)
