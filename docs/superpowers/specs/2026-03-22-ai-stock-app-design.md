@@ -11,7 +11,7 @@
 A web application that uses AI to monitor financial news, Reddit/WallStreetBets, and social sentiment to generate daily stock pick recommendations. It tracks a fake paper portfolio (auto-investing $1000 per pick) alongside the user's real holdings, provides buy/sell/hold signals, and maintains a searchable historical record of all recommendations.
 
 **Hosting:** Railway (frontend + backend + PostgreSQL)
-**Future:** iPhone app + desktop app (web-first for now)
+**Future:** React Native mobile app (iOS + Android) consuming the same FastAPI backend — no backend changes needed when that phase begins
 
 ---
 
@@ -159,6 +159,8 @@ Stores user-configurable settings. Initial rows: `auto_invest` (boolean, default
 
 **Theme:** Dark background (#13111c), purple/indigo accents (#7c3aed), green for gains (#4ade80), red for losses (#f87171).
 
+**Responsive design:** The web app is mobile-responsive. Layout adapts to small screens — tabs collapse to a bottom navigation bar on mobile, cards stack vertically, charts resize fluidly. Designed to work well in Safari/Chrome on iPhone as a stepping stone before the native app.
+
 ### Tab: Today's Picks (default)
 - Header: date, time of last AI run, countdown to next run
 - Pick cards showing: ticker, risk badge, reasoning, gain range, confidence bar
@@ -245,5 +247,5 @@ The full system is designed here but will be built in phases. Each phase gets it
 - Authentication / multi-user support
 - Push notifications or alerts
 - Actual brokerage integration (Alpaca, TD Ameritrade, etc.)
-- iPhone / desktop native apps
+- React Native mobile app (future phase — same backend API, new UI layer)
 - Crypto assets (can be added later if AI picks crypto tickers)
