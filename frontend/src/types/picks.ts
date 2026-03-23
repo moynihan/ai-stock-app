@@ -7,4 +7,5 @@ export interface Pick {
   gain_range_max: number
   confidence: number
   data_sources: Record<string, number>
+  date?: string
 }
