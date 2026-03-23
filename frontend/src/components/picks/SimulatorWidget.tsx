@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { simulate } from '../../api/charts'
+import type { SimulateResult } from '../../types/charts'
 
 export function SimulatorWidget({ ticker }: { ticker: string }) {
   const [months, setMonths] = useState(6)
   const [amount, setAmount] = useState(1000)
-  const { data, refetch, isFetching } = useQuery({
+  const { data, refetch, isFetching } = useQuery<SimulateResult | null>({
     queryKey: ['simulate', ticker, months, amount],
     queryFn: () => simulate(ticker, months, amount),
     enabled: false,
@@ -34,7 +35,7 @@ export function SimulatorWidget({ ticker }: { ticker: string }) {
           <span className="text-muted ml-3">Now: </span><span>${data.current_price}</span>
           <span className="text-muted ml-3">Value: </span>
           <span className={data.gain_dollars >= 0 ? 'text-gain' : 'text-loss'}>
-            ${(data.current_value as number).toLocaleString()} ({data.gain_pct > 0 ? '+' : ''}{(data.gain_pct as number).toFixed(1)}%)
+            ${data.current_value.toLocaleString()} ({data.gain_pct > 0 ? '+' : ''}{data.gain_pct.toFixed(1)}%)
           </span>
         </div>
       )}

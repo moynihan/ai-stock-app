@@ -2,17 +2,7 @@ import { useState } from 'react'
 import { useToday } from '../../hooks/useRecommendations'
 import { PickCard } from '../picks/PickCard'
 import { triggerRun } from '../../api/recommendations'
-
-interface Pick {
-  id: string
-  ticker: string
-  risk_level: 'LOW' | 'MEDIUM' | 'HIGH' | 'MEME'
-  reasoning: string
-  gain_range_min: number
-  gain_range_max: number
-  confidence: number
-  data_sources: Record<string, number>
-}
+import type { Pick } from '../../types/picks'
 
 export function TodaysPicks() {
   const { data: picks, isLoading, refetch } = useToday()
@@ -20,8 +10,12 @@ export function TodaysPicks() {
 
   const handleTrigger = async (type: 'morning' | 'evening') => {
     setTriggering(true)
-    await triggerRun(type)
-    setTimeout(() => { void refetch(); setTriggering(false) }, 3000)
+    try {
+      await triggerRun(type)
+      setTimeout(() => { void refetch(); setTriggering(false) }, 3000)
+    } catch {
+      setTriggering(false)
+    }
   }
 
   if (isLoading) return <div className="text-muted text-sm mt-8 text-center">Loading picks...</div>
@@ -40,7 +34,7 @@ export function TodaysPicks() {
           </button>
           <button onClick={() => void handleTrigger('evening')} disabled={triggering}
             className="text-xs bg-bg-card border border-bg-border px-2 py-1 rounded hover:border-accent text-muted hover:text-accent-light disabled:opacity-50">
-            PM
+            {triggering ? 'Running...' : 'Run PM'}
           </button>
         </div>
       </div>
@@ -51,7 +45,7 @@ export function TodaysPicks() {
           <p className="text-sm">Picks are generated at 6am ET. Click "Run AM" to trigger manually.</p>
         </div>
       ) : (
-        (picks as Pick[]).map(pick => <PickCard key={pick.id} pick={pick} />)
+        picks.map((pick: Pick) => <PickCard key={pick.id} pick={pick} />)
       )}
     </div>
   )
