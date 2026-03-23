@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import uuid
 from datetime import date
-from sqlalchemy import String, Float, Date, Enum as SAEnum
+
+from sqlalchemy import Date, Float, String
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database import Base
 from app.models.signal import PortfolioType
 

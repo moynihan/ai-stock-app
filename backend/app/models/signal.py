@@ -1,20 +1,23 @@
 from __future__ import annotations
 
 import uuid
-import enum
 from datetime import date
-from sqlalchemy import String, Text, Date, Enum as SAEnum
+from enum import StrEnum
+
+from sqlalchemy import Date, String, Text
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database import Base
 
 
-class SignalType(str, enum.Enum):
+class SignalType(StrEnum):
     HOLD = "HOLD"
     SELL = "SELL"
     BUY_MORE = "BUY_MORE"
 
 
-class PortfolioType(str, enum.Enum):
+class PortfolioType(StrEnum):
     PAPER = "paper"
     REAL = "real"
 

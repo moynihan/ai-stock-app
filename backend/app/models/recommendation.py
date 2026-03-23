@@ -1,14 +1,17 @@
 from __future__ import annotations
 
 import uuid
-import enum
 from datetime import date, datetime
-from sqlalchemy import String, Float, Integer, Date, DateTime, Text, Enum as SAEnum, func, JSON
+from enum import StrEnum
+
+from sqlalchemy import JSON, Date, DateTime, Float, Integer, String, Text, func
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database import Base
 
 
-class RiskLevel(str, enum.Enum):
+class RiskLevel(StrEnum):
     LOW = "LOW"
     MEDIUM = "MEDIUM"
     HIGH = "HIGH"

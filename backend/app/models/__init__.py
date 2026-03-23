@@ -1,5 +1,10 @@
-from .recommendation import Recommendation, RiskLevel
-from .portfolio import PaperPosition, RealPosition, PositionStatus
-from .signal import SellSignal, SignalType, PortfolioType
-from .snapshot import PortfolioSnapshot
-from .settings import AppSetting
+from .portfolio import PaperPosition as PaperPosition
+from .portfolio import PositionStatus as PositionStatus
+from .portfolio import RealPosition as RealPosition
+from .recommendation import Recommendation as Recommendation
+from .recommendation import RiskLevel as RiskLevel
+from .settings import AppSetting as AppSetting
+from .signal import PortfolioType as PortfolioType
+from .signal import SellSignal as SellSignal
+from .signal import SignalType as SignalType
+from .snapshot import PortfolioSnapshot as PortfolioSnapshot
