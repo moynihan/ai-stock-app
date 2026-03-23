@@ -3,8 +3,7 @@ from __future__ import annotations
 import uuid
 import enum
 from datetime import date, datetime
-from sqlalchemy import String, Float, Integer, Date, DateTime, Text, Enum as SAEnum, func
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import String, Float, Integer, Date, DateTime, Text, Enum as SAEnum, func, JSON
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 
@@ -26,5 +25,5 @@ class Recommendation(Base):
     gain_range_min: Mapped[float] = mapped_column(Float)
     gain_range_max: Mapped[float] = mapped_column(Float)
     confidence: Mapped[int] = mapped_column(Integer)
-    data_sources: Mapped[dict] = mapped_column(JSONB, default=dict)
+    data_sources: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .database import init_db
+from . import models  # noqa: F401 — ensures all models are registered on Base
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
