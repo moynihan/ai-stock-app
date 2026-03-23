@@ -3,6 +3,5 @@ import App from './App'
 
 test('renders without crashing', () => {
   render(<App />)
-  // Just ensure it renders without throwing
-  expect(document.body).toBeInTheDocument()
+  expect(screen.getByText('AI Stock App')).toBeInTheDocument()
 })
