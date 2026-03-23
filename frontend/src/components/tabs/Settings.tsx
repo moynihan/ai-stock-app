@@ -33,7 +33,8 @@ export function Settings() {
           </div>
           <button
             onClick={() => mutation.mutate({ key: 'auto_invest', value: autoInvest ? 'false' : 'true' })}
-            className={`relative w-10 h-6 rounded-full transition-colors ${autoInvest ? 'bg-accent' : 'bg-bg-border'}`}>
+            disabled={mutation.isPending}
+            className={`relative w-10 h-6 rounded-full transition-colors disabled:opacity-60 ${autoInvest ? 'bg-accent' : 'bg-bg-border'}`}>
             <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-transform ${autoInvest ? 'translate-x-4' : 'translate-x-0.5'}`} />
           </button>
         </div>
@@ -44,10 +45,11 @@ export function Settings() {
           </div>
           <div className="flex items-center gap-2">
             <span className="text-muted text-sm">$</span>
-            <input type="number" value={amount} onChange={e => setAmount(e.target.value)}
+            <input type="number" min="1" value={amount} onChange={e => setAmount(e.target.value)}
               className="w-20 bg-bg border border-bg-border rounded px-2 py-1 text-sm text-slate-200" />
             <button onClick={() => mutation.mutate({ key: 'paper_investment_amount', value: amount })}
-              className="bg-accent text-white text-xs px-2 py-1 rounded">Save</button>
+              disabled={mutation.isPending}
+              className="bg-accent text-white text-xs px-2 py-1 rounded disabled:opacity-50">Save</button>
           </div>
         </div>
       </div>
