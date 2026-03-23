@@ -21,14 +21,14 @@ class PaperPosition(Base):
     entry_date: Mapped[date] = mapped_column(Date, nullable=False)
     entry_price: Mapped[float] = mapped_column(Float, nullable=False)
     shares: Mapped[float] = mapped_column(Float, nullable=False)
-    status: Mapped[PositionStatus] = mapped_column(SAEnum(PositionStatus, name="positionstatus"), default=PositionStatus.OPEN, insert_default=PositionStatus.OPEN)
+    status: Mapped[PositionStatus] = mapped_column(SAEnum(PositionStatus, name="positionstatus"), default=PositionStatus.OPEN)
+    close_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
+    close_price: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    recommendation_id: Mapped[Optional[str]] = mapped_column(String, ForeignKey("recommendations.id"), nullable=True)
 
     def __init__(self, **kwargs):
         kwargs.setdefault("status", PositionStatus.OPEN)
         super().__init__(**kwargs)
-    close_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
-    close_price: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
-    recommendation_id: Mapped[Optional[str]] = mapped_column(String, ForeignKey("recommendations.id"), nullable=True)
 
 
 class RealPosition(Base):
