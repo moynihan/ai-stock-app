@@ -2,7 +2,7 @@
 
 **Date:** 2026-03-22
 **Status:** Approved
-**Scope:** Sub-project 1 — Data Pipeline + AI Recommendation Engine (foundation)
+**Scope:** Full system — all features designed in one spec, implemented in phased sub-projects
 
 ---
 
@@ -91,8 +91,9 @@ Output (per position):
 | gain_range_max | FLOAT | e.g., 15.0 (percent) |
 | confidence | INT | 1–10 |
 | data_sources | JSONB | Breakdown of sources that drove the pick |
-| run_type | ENUM | morning, evening |
 | created_at | TIMESTAMPTZ | |
+
+Note: `recommendations` stores only morning picks. Evening run outputs go exclusively into `sell_signals`.
 
 ### `paper_portfolio`
 | Column | Type | Notes |
@@ -107,6 +108,8 @@ Output (per position):
 | close_price | FLOAT | Nullable |
 | recommendation_id | UUID FK | Links to the pick that created it |
 
+**Closing paper positions:** When the evening AI run emits a `SELL` signal for a paper position, the system automatically closes it using that day's closing price (fetched from yfinance at 7pm ET). The user can also manually close a position via the Portfolio tab. No partial closes — each position is all-in/all-out.
+
 ### `real_portfolio`
 | Column | Type | Notes |
 |---|---|---|
@@ -117,6 +120,8 @@ Output (per position):
 | shares | FLOAT | |
 | entry_date | DATE | |
 | notes | TEXT | Optional user notes |
+
+**Lifecycle:** Real portfolio rows are never automatically modified or deleted by SELL signals. A `SELL` signal is advisory only — the user decides whether to act on it in real life. The user removes a holding via `DELETE /api/portfolio/real/{id}` when they have actually sold it. This preserves the audit trail.
 
 ### `portfolio_snapshots`
 | Column | Type | Notes |
@@ -129,6 +134,14 @@ Output (per position):
 | gain_loss_dollars | FLOAT | |
 | gain_loss_pct | FLOAT | |
 
+### `app_settings`
+| Column | Type | Notes |
+|---|---|---|
+| key | VARCHAR PK | Setting name |
+| value | TEXT | JSON-encoded value |
+
+Stores user-configurable settings. Initial rows: `auto_invest` (boolean, default true), `paper_investment_amount` (integer, default 1000).
+
 ### `sell_signals`
 | Column | Type | Notes |
 |---|---|---|
@@ -136,6 +149,7 @@ Output (per position):
 | date | DATE | |
 | ticker | VARCHAR | |
 | portfolio_type | ENUM | paper, real |
+| position_id | UUID FK | FK to `paper_portfolio.id` or `real_portfolio.id` depending on portfolio_type |
 | signal | ENUM | HOLD, SELL, BUY_MORE |
 | reasoning | TEXT | |
 
@@ -176,7 +190,7 @@ Output (per position):
 | GET | `/api/recommendations/today` | Today's picks |
 | GET | `/api/recommendations?date=YYYY-MM-DD` | Picks for a specific date |
 | GET | `/api/recommendations/ticker/{TICKER}` | All history for a ticker |
-| POST | `/api/recommendations/run` | Manually trigger an AI run |
+| POST | `/api/recommendations/run?type=morning\|evening` | Manually trigger a specific AI run |
 
 ### Portfolio
 | Method | Path | Description |
@@ -211,20 +225,18 @@ APScheduler runs inside the FastAPI process:
 - **6:00am ET daily** → scrape all sources → AI morning run → auto-invest paper picks → snapshot portfolio
 - **7:00pm ET daily** → fetch current prices → AI evening run → generate sell signals → snapshot portfolio
 
-Both jobs are idempotent (safe to re-trigger manually via the API).
+Both jobs are idempotent: re-running a morning job on a date that already has picks overwrites them (deletes existing picks for that date and inserts fresh ones). Re-running an evening job overwrites sell signals for that date.
 
 ---
 
-## Sub-project Sequence
+## Implementation Phases
 
-This spec covers sub-project 1 (the foundation). Subsequent specs will cover:
+The full system is designed here but will be built in phases. Each phase gets its own implementation plan:
 
-2. Paper trading portfolio + sell signal tracking
-3. Real portfolio management + user-entered holdings
-4. Historical tracking + ticker search
-5. Frontend dashboard implementation
-
-Each sub-project gets its own spec → implementation plan → build cycle.
+1. **Backend foundation** — FastAPI project structure, PostgreSQL schema, yfinance integration, APScheduler setup
+2. **Data pipeline + AI engine** — scrapers (Reddit, news, StockTwits), Claude integration, morning/evening jobs
+3. **Portfolio tracking** — paper portfolio auto-invest, real portfolio CRUD, sell signal processing, daily snapshots
+4. **Frontend** — React app, all four tabs, charts, history browser, settings
 
 ---
 
