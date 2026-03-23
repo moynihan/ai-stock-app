@@ -1,19 +1,5 @@
 import { SignalBadge } from '../shared/SignalBadge'
-
-interface Position {
-  id: string
-  ticker: string
-  entry_price: number
-  current_price: number
-  gain_loss_dollars: number
-  gain_loss_pct: number
-  shares: number
-}
-
-interface SellSignal {
-  signal: string
-  position_id: string
-}
+import type { Position, SellSignal } from '../../types/portfolio'
 
 export function PositionRow({ position, signal, onDelete }: {
   position: Position

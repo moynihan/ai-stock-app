@@ -2,10 +2,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getPaper, getReal, addReal, deleteReal } from '../api/portfolio'
 import type { RealHoldingInput } from '../api/portfolio'
 import { getLatest } from '../api/signals'
+import type { Position, SellSignal } from '../types/portfolio'
 
-export const usePaperPortfolio = () => useQuery({ queryKey: ['portfolio', 'paper'], queryFn: getPaper })
-export const useRealPortfolio = () => useQuery({ queryKey: ['portfolio', 'real'], queryFn: getReal })
-export const useSignals = () => useQuery({ queryKey: ['signals'], queryFn: getLatest })
+export const usePaperPortfolio = () => useQuery<Position[]>({ queryKey: ['portfolio', 'paper'], queryFn: getPaper })
+export const useRealPortfolio = () => useQuery<Position[]>({ queryKey: ['portfolio', 'real'], queryFn: getReal })
+export const useSignals = () => useQuery<SellSignal[]>({ queryKey: ['signals'], queryFn: getLatest })
 
 export function useAddReal() {
   const qc = useQueryClient()
