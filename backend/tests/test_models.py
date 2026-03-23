@@ -1,11 +1,9 @@
 # backend/tests/test_models.py
-import pytest
 from datetime import date
+
+from app.models.portfolio import PaperPosition, PositionStatus
 from app.models.recommendation import Recommendation, RiskLevel
-from app.models.portfolio import PaperPosition, RealPosition, PositionStatus
-from app.models.signal import SellSignal, SignalType, PortfolioType
-from app.models.snapshot import PortfolioSnapshot
-from app.models.settings import AppSetting
+
 
 def test_recommendation_model_fields():
     r = Recommendation(

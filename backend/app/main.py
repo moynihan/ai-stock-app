@@ -1,17 +1,20 @@
 # backend/app/main.py
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from . import models  # noqa: F401 — ensures all models are registered on Base
 from .config import settings
 from .database import init_db
-from . import models  # noqa: F401 — ensures all models are registered on Base
-from .scheduler import start_scheduler
-from .routers.recommendations import router as recommendations_router
-from .routers.portfolio import router as portfolio_router
-from .routers.signals import router as signals_router
 from .routers.charts import router as charts_router
+from .routers.portfolio import router as portfolio_router
+from .routers.recommendations import router as recommendations_router
 from .routers.scheduler import router as scheduler_router
 from .routers.settings import router as settings_router
+from .routers.signals import router as signals_router
+from .scheduler import start_scheduler
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

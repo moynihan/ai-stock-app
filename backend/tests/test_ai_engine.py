@@ -1,9 +1,9 @@
-import pytest
-from unittest.mock import patch, MagicMock
 from app.services.ai_engine import (
-    build_morning_prompt, parse_morning_response,
-    build_evening_prompt, parse_evening_response,
+    build_morning_prompt,
+    parse_evening_response,
+    parse_morning_response,
 )
+
 
 def test_build_morning_prompt_includes_tickers():
     scraped = {"NVDA": {"mention_count": 50, "sentiment_score": 0.8}}

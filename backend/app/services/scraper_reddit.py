@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 import re
+
 import praw
+
 from app.config import settings
 
 # Known common English words / abbreviations that look like tickers — filtered out

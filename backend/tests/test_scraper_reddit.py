@@ -1,6 +1,7 @@
-import pytest
-from unittest.mock import patch, MagicMock
-from app.services.scraper_reddit import scrape_wsb, extract_tickers
+from unittest.mock import MagicMock, patch
+
+from app.services.scraper_reddit import extract_tickers, scrape_wsb
+
 
 def test_extract_tickers():
     text = "I'm buying NVDA and AAPL calls. $GME to the moon! Also looking at MSFT."

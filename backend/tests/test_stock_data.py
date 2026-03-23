@@ -1,7 +1,10 @@
-import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
+
 import pandas as pd
-from app.services.stock_data import get_current_price, get_ohlcv, get_historical_return
+import pytest
+
+from app.services.stock_data import get_current_price, get_historical_return, get_ohlcv
+
 
 @patch("app.services.stock_data.yf.Ticker")
 def test_get_current_price(mock_ticker):

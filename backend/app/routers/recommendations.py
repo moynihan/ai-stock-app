@@ -1,9 +1,12 @@
 # backend/app/routers/recommendations.py
 from __future__ import annotations
+
 from datetime import date
-from fastapi import APIRouter, Depends, Query, BackgroundTasks
-from sqlalchemy.ext.asyncio import AsyncSession
+
+from fastapi import APIRouter, BackgroundTasks, Depends, Query
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.database import get_db
 from app.models.recommendation import Recommendation
 
@@ -33,7 +36,7 @@ async def get_by_date(date_str: str = Query(alias="date"), db: AsyncSession = De
 
 @router.post("/run")
 async def trigger_run(type: str = Query(default="morning"), background_tasks: BackgroundTasks = None):
-    from app.scheduler import _morning_wrapper, _evening_wrapper
+    from app.scheduler import _evening_wrapper, _morning_wrapper
     if type == "morning":
         background_tasks.add_task(_morning_wrapper)
     else:

@@ -1,13 +1,16 @@
 # backend/app/routers/portfolio.py
 from __future__ import annotations
+
 import asyncio
 from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.database import get_db
-from app.models.portfolio import PaperPosition, RealPosition, PositionStatus
+from app.models.portfolio import PaperPosition, PositionStatus, RealPosition
 from app.services.stock_data import get_current_price
 
 router = APIRouter(prefix="/portfolio", tags=["portfolio"])

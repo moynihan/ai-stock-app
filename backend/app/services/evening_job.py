@@ -1,15 +1,18 @@
 # backend/app/services/evening_job.py
 from __future__ import annotations
+
 from datetime import date
+
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, delete
 
 from app.models.portfolio import PaperPosition, PositionStatus, RealPosition
-from app.models.signal import SellSignal, SignalType, PortfolioType
+from app.models.signal import PortfolioType, SellSignal, SignalType
 from app.models.snapshot import PortfolioSnapshot
-from app.services.stock_data import get_current_price
-from app.services.scraper_news import scrape_news
 from app.services.ai_engine import build_evening_prompt, call_claude, parse_evening_response
+from app.services.scraper_news import scrape_news
+from app.services.stock_data import get_current_price
+
 
 async def run_evening_job(db: AsyncSession) -> None:
     today = date.today()

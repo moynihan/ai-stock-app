@@ -1,8 +1,11 @@
 # backend/app/routers/charts.py
 from __future__ import annotations
+
 import asyncio
+
 from fastapi import APIRouter, HTTPException, Query
-from app.services.stock_data import get_ohlcv, get_historical_return
+
+from app.services.stock_data import get_historical_return, get_ohlcv
 
 router = APIRouter(tags=["charts"])
 

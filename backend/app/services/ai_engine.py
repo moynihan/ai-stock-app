@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 import json
 import re
+
 import anthropic
+
 from app.config import settings
 
 _client = None

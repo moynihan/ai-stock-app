@@ -1,6 +1,7 @@
 # backend/tests/test_router_portfolio.py
 import pytest
 
+
 @pytest.mark.asyncio
 async def test_get_paper_portfolio_empty(client):
     resp = await client.get("/api/portfolio/paper")

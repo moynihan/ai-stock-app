@@ -1,6 +1,7 @@
 # backend/tests/test_health.py
 import pytest
 
+
 @pytest.mark.asyncio
 async def test_health(client):
     response = await client.get("/health")

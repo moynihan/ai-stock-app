@@ -1,5 +1,7 @@
 from unittest.mock import patch
+
 from app.services.scraper_stocktwits import get_stocktwits_sentiment
+
 
 @patch("app.services.scraper_stocktwits.httpx.get")
 def test_get_stocktwits_sentiment(mock_get):

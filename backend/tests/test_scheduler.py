@@ -1,5 +1,6 @@
 # backend/tests/test_scheduler.py
-from app.scheduler import get_scheduler_status, start_scheduler
+from app.scheduler import get_scheduler_status
+
 
 def test_get_scheduler_status_before_start():
     # Should return structure even if scheduler not started

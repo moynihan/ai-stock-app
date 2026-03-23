@@ -1,6 +1,7 @@
 # backend/tests/test_router_settings.py
 import pytest
 
+
 @pytest.mark.asyncio
 async def test_get_settings_returns_defaults(client):
     resp = await client.get("/api/settings")

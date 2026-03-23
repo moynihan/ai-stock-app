@@ -1,16 +1,19 @@
 # backend/app/services/morning_job.py
 from __future__ import annotations
-from datetime import date
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, delete
 
-from app.models.recommendation import Recommendation, RiskLevel
+from datetime import date
+
+from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models.portfolio import PaperPosition, PositionStatus, RealPosition
+from app.models.recommendation import Recommendation, RiskLevel
 from app.models.settings import AppSetting
-from app.services.scraper_reddit import scrape_wsb
-from app.services.scraper_news import scrape_news
-from app.services.stock_data import get_current_price
 from app.services.ai_engine import build_morning_prompt, call_claude, parse_morning_response
+from app.services.scraper_news import scrape_news
+from app.services.scraper_reddit import scrape_wsb
+from app.services.stock_data import get_current_price
+
 
 async def run_morning_job(db: AsyncSession) -> list:
     today = date.today()

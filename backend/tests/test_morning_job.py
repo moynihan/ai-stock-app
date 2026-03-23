@@ -1,7 +1,8 @@
 # backend/tests/test_morning_job.py
+from unittest.mock import patch
+
 import pytest
-from unittest.mock import patch, AsyncMock, MagicMock
-from datetime import date
+
 
 @pytest.mark.asyncio
 @patch("app.services.morning_job.scrape_wsb")
@@ -25,6 +26,7 @@ async def test_morning_job_saves_recommendations(
     await run_morning_job(db_session)
 
     from sqlalchemy import select
+
     from app.models.recommendation import Recommendation
     result = await db_session.execute(select(Recommendation))
     recs = result.scalars().all()

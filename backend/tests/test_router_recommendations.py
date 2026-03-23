@@ -1,7 +1,10 @@
 # backend/tests/test_router_recommendations.py
-import pytest
 from datetime import date
+
+import pytest
+
 from app.models.recommendation import Recommendation, RiskLevel
+
 
 @pytest.mark.asyncio
 async def test_get_today_empty(client):

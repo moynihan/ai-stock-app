@@ -1,5 +1,7 @@
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 from app.services.scraper_news import scrape_news
+
 
 @patch("app.services.scraper_news.feedparser.parse")
 def test_scrape_news_extracts_tickers(mock_parse):

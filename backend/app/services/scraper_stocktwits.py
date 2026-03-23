@@ -1,5 +1,6 @@
 import httpx
 
+
 def get_stocktwits_sentiment(ticker: str) -> dict:
     """Fetch sentiment data for a ticker from StockTwits (no auth required)."""
     try:

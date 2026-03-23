@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-import yfinance as yf
-import pandas as pd
 from datetime import date, timedelta
-from typing import Any, Dict, List
+from typing import Any
+
+import pandas as pd
+import yfinance as yf
 
 
 def get_current_price(ticker: str) -> float:
@@ -11,7 +12,7 @@ def get_current_price(ticker: str) -> float:
     return float(t.fast_info.last_price)
 
 
-def get_ohlcv(ticker: str, period: str = "3mo") -> List[Dict[str, Any]]:
+def get_ohlcv(ticker: str, period: str = "3mo") -> list[dict[str, Any]]:
     df = yf.download(ticker, period=period, auto_adjust=True, progress=False)
     if df.empty:
         return []
@@ -31,7 +32,7 @@ def get_ohlcv(ticker: str, period: str = "3mo") -> List[Dict[str, Any]]:
     return records
 
 
-def get_historical_return(ticker: str, months: int, amount: float) -> Dict[str, Any]:
+def get_historical_return(ticker: str, months: int, amount: float) -> dict[str, Any]:
     end = date.today()
     start = end - timedelta(days=months * 30)
     df = yf.download(ticker, start=start.isoformat(), end=end.isoformat(),

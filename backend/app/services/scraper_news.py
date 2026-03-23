@@ -1,4 +1,5 @@
 import feedparser
+
 from app.services.scraper_reddit import extract_tickers
 
 NEWS_FEEDS = [
