@@ -1,6 +1,6 @@
 # backend/app/routers/settings.py
 from __future__ import annotations
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -23,6 +23,8 @@ class SettingIn(BaseModel):
 
 @router.patch("")
 async def update_setting(body: SettingIn, db: AsyncSession = Depends(get_db)):
+    if body.key not in _DEFAULTS:
+        raise HTTPException(status_code=422, detail=f"Unknown setting key: {body.key}")
     result = await db.execute(select(AppSetting).where(AppSetting.key == body.key))
     setting = result.scalar_one_or_none()
     if setting:

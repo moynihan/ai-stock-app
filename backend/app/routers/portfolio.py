@@ -1,6 +1,7 @@
 # backend/app/routers/portfolio.py
 from __future__ import annotations
-from datetime import date as date_type
+import asyncio
+from datetime import date
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -16,7 +17,7 @@ class RealHoldingIn(BaseModel):
     amount_invested: float
     entry_price: float
     shares: float
-    entry_date: str
+    entry_date: date
     notes: str = ""
 
 @router.get("/paper")
@@ -27,11 +28,11 @@ async def get_paper_portfolio(db: AsyncSession = Depends(get_db)):
     out = []
     for p in positions:
         try:
-            current = get_current_price(p.ticker)
+            current = await asyncio.to_thread(get_current_price, p.ticker)
         except Exception:
             current = p.entry_price
         gain_dollars = (current - p.entry_price) * p.shares
-        gain_pct = ((current - p.entry_price) / p.entry_price) * 100
+        gain_pct = ((current - p.entry_price) / p.entry_price * 100) if p.entry_price else 0.0
         out.append({
             "id": p.id, "ticker": p.ticker, "entry_date": p.entry_date.isoformat(),
             "entry_price": p.entry_price, "shares": p.shares,
@@ -49,11 +50,11 @@ async def get_real_portfolio(db: AsyncSession = Depends(get_db)):
     out = []
     for p in positions:
         try:
-            current = get_current_price(p.ticker)
+            current = await asyncio.to_thread(get_current_price, p.ticker)
         except Exception:
             current = p.entry_price
         gain_dollars = (current - p.entry_price) * p.shares
-        gain_pct = ((current - p.entry_price) / p.entry_price) * 100
+        gain_pct = ((current - p.entry_price) / p.entry_price * 100) if p.entry_price else 0.0
         out.append({
             "id": p.id, "ticker": p.ticker, "entry_date": p.entry_date.isoformat(),
             "amount_invested": p.amount_invested, "entry_price": p.entry_price,
@@ -69,7 +70,7 @@ async def add_real_holding(body: RealHoldingIn, db: AsyncSession = Depends(get_d
     position = RealPosition(
         ticker=body.ticker.upper(), amount_invested=body.amount_invested,
         entry_price=body.entry_price, shares=body.shares,
-        entry_date=date_type.fromisoformat(body.entry_date), notes=body.notes,
+        entry_date=body.entry_date, notes=body.notes,
     )
     db.add(position)
     await db.commit()
@@ -102,9 +103,9 @@ async def manual_invest(recommendation_id: str, db: AsyncSession = Depends(get_d
     amount_setting = amount_result.scalar_one_or_none()
     amount = float(amount_setting.value) if amount_setting else 1000.0
 
-    price = get_current_price(rec.ticker)
+    price = await asyncio.to_thread(get_current_price, rec.ticker)
     position = PaperPosition(
-        ticker=rec.ticker, entry_date=date_type.today(),
+        ticker=rec.ticker, entry_date=date.today(),
         entry_price=price, shares=round(amount / price, 6),
         recommendation_id=recommendation_id,
     )

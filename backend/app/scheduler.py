@@ -39,13 +39,15 @@ def start_scheduler():
 
 def get_scheduler_status() -> dict:
     jobs = scheduler.get_jobs()
+    morning_job = next(iter(jobs), None)
+    evening_job = next(iter(jobs[1:]), None) if len(jobs) > 1 else None
     return {
         "morning": {
             "last": _last_morning,
-            "next_run": jobs[0].next_run_time.isoformat() if jobs and jobs[0].next_run_time else None,
+            "next_run": morning_job.next_run_time.isoformat() if morning_job and morning_job.next_run_time else None,
         },
         "evening": {
             "last": _last_evening,
-            "next_run": jobs[1].next_run_time.isoformat() if len(jobs) > 1 and jobs[1].next_run_time else None,
+            "next_run": evening_job.next_run_time.isoformat() if evening_job and evening_job.next_run_time else None,
         },
     }
