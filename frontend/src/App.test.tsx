@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import App from './App'
 
-test('renders without crashing', () => {
+test('renders app with navigation', () => {
   render(<App />)
-  expect(screen.getByText('AI Stock App')).toBeInTheDocument()
+  expect(screen.getAllByText("Today's Picks").length).toBeGreaterThan(0)
 })

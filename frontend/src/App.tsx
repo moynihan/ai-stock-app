@@ -1,9 +1,12 @@
-function App() {
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Layout } from './components/Layout'
+
+const queryClient = new QueryClient()
+
+export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-slate-200">
-      <h1 className="text-accent text-2xl p-4">AI Stock App</h1>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <Layout />
+    </QueryClientProvider>
   )
 }
-
-export default App
